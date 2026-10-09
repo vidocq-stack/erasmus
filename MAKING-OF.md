@@ -6,6 +6,8 @@ together. Written in a blog-ish style rather than as formal docs; may still turn
 actual blog post at some point. Split into one file per milestone (or milestone group) so
 each post stays a readable size — new posts get added as new milestones land.*
 
+*Last updated: 2026-12-09.*
+
 ## Posts
 
 1. [Kicking off Erasmus: from an empty reactor to a working validator](doc/making-of/01-kicking-off-erasmus.md) —
@@ -20,3 +22,6 @@ each post stays a readable size — new posts get added as new milestones land.*
 4. [M3: cascaded validation, groups, and `@GroupSequence`](doc/making-of/04-cascading-and-groups.md) —
    `@Valid` cascading with cycle detection, group filtering and inheritance, group-sequence
    short-circuiting, and making all of it compose with M2's composed constraints.
+5. [The TCK drives the plan: two issues, the official TCK on every commit, and a new M3.5](doc/making-of/05-the-tck-drives-the-plan.md) —
+   making Erasmus visible on a class path (and proving it on OpenLiberty), running the
+   official TCK as a ratchet on every commit, and the plan change it led to.

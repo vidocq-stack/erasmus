@@ -1,0 +1,15 @@
+name: review-annotations
+
+# Review remarks are written into the making-of drafts as `> @claude …` blockquotes, next to the
+# sentence they are about (see doc/making-of/AGENTS.md). They are working notes, not content: this
+# fails while any is left outside a fenced code block, so none reaches main.
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  review-annotations:
+    runs-on: vidocq-runner
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/check-review-markers.sh

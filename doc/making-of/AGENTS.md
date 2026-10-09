@@ -174,6 +174,32 @@ Concretely, for each example:
   comparison carry the facts: compare *which* constraints fired or *which* paths were
   violated (`expected: <[Size, NotBlank]> but was: <[]>`), not a bare count. The red output
   then explains itself, and the post explains the why from what the baseline lacks.
+- **Say who is affected, in plain words, before the mechanism.** "Registered only through
+  `provides`, no `META-INF/services`" is the cause; the colleague needs the consequence first:
+  "until this commit, Erasmus only worked for applications built with Java modules". And when
+  an issue arrives with a wider frame (an audit of "every brick works without Vauban"), say
+  what part of that frame this bug actually is — the reader will otherwise assume the frame
+  is the cause.
+- **When a section's test lives in something the commit creates, say so before showing it.**
+  An integration test shown under **Goal**, with its red run, reads as if it already existed;
+  the module, the WAR and the server it needs only appear under **What I did to get there**, and the
+  colleague is lost in between. Name the new module first, then show the test.
+- **When there was no red first, tell it in the order it happened.** Goal → red → fix → green
+  only fits work that started from a failing test. When a section *adds* something (a new
+  module, a harness) and its red run was produced afterwards — rebuilding without the fix to
+  check the test would have caught the bug — tell it chronologically: what I built, piece by
+  piece; the first run; the counter-check that makes it fail; the proof.
+- **Name the middle beat after what it answers: "What I did to get there".** Each section is
+  Goal → what I did to reach it → Proof (the skill's "What was done"). Never "What changed":
+  that names a diff, not a solution, and it reads wrong the moment the work *adds* something
+  rather than changing it. "What I built to get there" is fine when everything is new.
+- **Say what a run does, not a word for it.** "Reports and does not gate" lost the reader;
+  "prints the failures and still ends in `BUILD SUCCESS`, exit status 0" did not. Same for an
+  output that looks surprising (a `BUILD FAILURE` when nothing is wrong): say right under it
+  why it is expected.
+- **When the proof is arithmetic, compute one row in front of the reader.** A table of totals
+  and two sums mean nothing until one row has been rebuilt from its source lines; then say what
+  each sum checks (nothing lost, nothing counted twice).
 - Show the code before the command, every time — the fixture (the class and annotations the
   point is about) and the test method itself, trimmed, with a sentence on what the test asks
   for. A bare `expected: <1> but was: <0>` means nothing to someone who has not seen the
@@ -219,6 +245,19 @@ newest post, "What's next" is the real forward-looking one.
 
 Do **not** add a "Why I'm writing this down" or similar meta-justification section — that
 belongs once, in the series intro in the root `MAKING-OF.md`, not repeated per post.
+
+## Review remarks
+
+The author reviews a draft by writing into it: a blockquote starting with `@claude`, right next
+to the sentence it is about, for instance
+
+```markdown
+> @claude it is not clear what this assertion proves
+```
+
+Answer each one in the prose, then delete it. None may reach `main`:
+`scripts/check-review-markers.sh` fails while any is left outside a fenced code block, and
+`.forgejo/workflows/review-annotations.yml` runs it on every pull request.
 
 ## What NOT to do
 
