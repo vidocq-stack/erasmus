@@ -117,4 +117,6 @@ logs/
 # Claude Code / tooling local
 # ============================================================
 .claude/settings.local.json
+# Agent skills installed by diderot from diderot.lock (`diderot install`) — never committed
+.claude/skills/
 tasks/

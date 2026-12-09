@@ -1,0 +1,12 @@
+lockfileVersion: 1
+skills:
+- name: making-of
+  source: oci://ghcr.io/sunix/skills/making-of
+  declared: latest
+  resolved: sha256:be3b20408b37d99f6a745021c2caa8355693432c96747365c55fffa79cee401c
+  tag: latest
+  release: 1.6.0
+  digest: tree:37b05646b6c202cf7f795c094da05f5ea758c0a1
+  signer:
+    identity: https://github.com/sunix/ai-skills/.github/workflows/push-skill-to-oci.yml@refs/heads/main
+    issuer: https://token.actions.githubusercontent.com

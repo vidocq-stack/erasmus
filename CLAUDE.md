@@ -217,6 +217,12 @@ verbatim), the "pick 1-2 real examples backed by an actually-run test" rule, and
 post's closing "Where it stands now"/"What's next" is a frozen snapshot rather than a living
 summary.
 
+The posts are written with the `making-of` skill, pinned in `diderot.yaml` / `diderot.lock`
+(signed OCI artifact `ghcr.io/sunix/skills/making-of`). The installed copy is not committed
+(`.claude/skills/` is git-ignored): after a clone, run `diderot install` to put the pinned
+version in `.claude/skills/making-of/`. To move to a newer release: `diderot update &&
+diderot install`, then commit `diderot.lock`.
+
 ## Terminology
 
 Use **Java Modules** (or **Java module** for a single module) when referring to
