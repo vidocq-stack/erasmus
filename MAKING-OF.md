@@ -6,7 +6,7 @@ together. Written in a blog-ish style rather than as formal docs; may still turn
 actual blog post at some point. Split into one file per milestone (or milestone group) so
 each post stays a readable size — new posts get added as new milestones land.*
 
-*Last updated: 2026-12-09.*
+*Last updated: 2026-12-10.*
 
 ## Posts
 
@@ -25,3 +25,6 @@ each post stays a readable size — new posts get added as new milestones land.*
 5. [The TCK drives the plan: two issues, the official TCK on every commit, and a new M3.5](doc/making-of/05-the-tck-drives-the-plan.md) —
    making Erasmus visible on a class path (and proving it on OpenLiberty), running the
    official TCK as a ratchet on every commit, and the plan change it led to.
+6. [M3.5, lot 1: the built-in constraints the TCK found missing](doc/making-of/06-m35-lot1-the-built-ins-the-tck-found-missing.md) —
+   `E-001` fixed, a validator for `@Null`, primitive arrays, every temporal type of the spec,
+   and exceptions wrapped as the spec's exception model asks: 135 → 165 TCK tests.

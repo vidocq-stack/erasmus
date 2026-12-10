@@ -210,7 +210,7 @@ case. 88 tests total (up from 76), all green.
 
 ---
 
-### M3.5 — TCK catch-up on what M1–M3 already claim (next)
+### M3.5 — TCK catch-up on what M1–M3 already claim (in progress)
 
 **Scope:** the TCK tests of M1–M3's slices that fail for a reason of their own — 141 on the
 first run (86 in M1–M2's packages, 55 in M3's) — as opposed to failing on the metadata API
@@ -219,12 +219,18 @@ first run (86 in M1–M2's packages, 55 in M3's) — as opposed to failing on th
 **Why before M4:** M1–M3 were closed against our own tests only. The TCK passes 114 of
 their 345 tests. M4 builds on all three; fixing the gap now is cheaper than carrying it.
 
-| Task | Notes |
-|---|---|
-| M1–M2 slice | Seen on the first run: no validator for `@Null`; `@Min` rejecting `Double`; no validator for `LocalTime`, `ZonedDateTime`, `GregorianCalendar` (M2's narrowed type set); constraint-definition checks (`constraints.invalidconstraintdefinitions`, 0/17); validator resolution (5/26); message interpolation (9/29). |
-| M3 slice | Groups and group sequences (`constraints.groups.groupsequenceisolation`, 0/5); group conversion (`@ConvertGroup`, never in M3's narrowed scope); graph navigation; `TraversableResolver`. |
-| `E-001`, `E-002` | Fix them through the TCK tests that cover them, where there are any. |
-| Blocked tests | The M1–M3 tests that fail only on M5's or M6's `UnsupportedOperationException` stay listed; they move with those milestones. |
+In lots, each a branch and a making-of post, each commit deleting its lines from the list:
+
+| Lot | Notes | Status |
+|---|---|---|
+| 1 — built-ins and temporal types | `@NotBlank`/`@NotEmpty` reject `null` (`E-001`); a validator for `@Null`; `@Size`/`@NotEmpty` on primitive arrays; the thirteen missing temporal types of §8.15–§8.18; exceptions from a `ConstraintValidator` wrapped in `ValidationException` (§10). TCK: 135 → 165 of 981. Left in its packages: `BuiltinValidatorOverrideTest#testXmlConfiguredValidatorConfigurationHasPrecedence`, which needs `validation.xml` (M10). | ✅ |
+| 2 — constraint definitions | `constraints.invalidconstraintdefinitions` (13), `validatorresolution` (10), `constraintcomposition` (8), `customconstraint` (4): the right `ConstraintDefinitionException` / `UnexpectedTypeException` for a badly declared constraint. | |
+| 3 — interpolation and bootstrap | `messageinterpolation` (9; includes three EL-formatter tests whose fixture puts `@Min` on a `Double` — the spec excludes `double`/`float` for `@Min`/`@Max`, so the fixture, not `@Min`, is what has to be handled); `bootstrap`, `validatorfactory`, `validation.validatorcontext` (14). | |
+| 4 — M3's core | `validation` (25), `graphnavigation` (6), group sequence isolation and declaration rules (6), `E-002`. | |
+| 5 — what M3 never covered | `@ConvertGroup` (9), `TraversableResolver` (4), custom violation node paths (3). | |
+
+Tests that fail only on M5's or M6's `UnsupportedOperationException` stay listed; they move
+with those milestones.
 
 **Deliverable:** no test of the M1–M3 slices left in `tck-known-failures.txt`, except the
 ones blocked by M5/M6 and any filed in `TCK.md`.
