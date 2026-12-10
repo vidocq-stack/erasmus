@@ -64,4 +64,26 @@ class NotEmptyValidatorTest {
         assertFalse(validator.isValid(new Object[0], null));
         assertTrue(validator.isValid(new Object[] {"x"}, null));
     }
+
+    /** §8.20 lists arrays without distinguishing primitive ones: one validator per primitive array type. */
+    @Test
+    void primitiveArrays() {
+        assertFalse(new NotEmptyValidatorForBooleanArray().isValid(null, null), "@NotEmpty rejects null itself");
+        assertFalse(new NotEmptyValidatorForBooleanArray().isValid(new boolean[0], null));
+        assertTrue(new NotEmptyValidatorForBooleanArray().isValid(new boolean[1], null));
+        assertFalse(new NotEmptyValidatorForByteArray().isValid(new byte[0], null));
+        assertTrue(new NotEmptyValidatorForByteArray().isValid(new byte[1], null));
+        assertFalse(new NotEmptyValidatorForCharArray().isValid(new char[0], null));
+        assertTrue(new NotEmptyValidatorForCharArray().isValid(new char[1], null));
+        assertFalse(new NotEmptyValidatorForShortArray().isValid(new short[0], null));
+        assertTrue(new NotEmptyValidatorForShortArray().isValid(new short[1], null));
+        assertFalse(new NotEmptyValidatorForIntArray().isValid(new int[0], null));
+        assertTrue(new NotEmptyValidatorForIntArray().isValid(new int[1], null));
+        assertFalse(new NotEmptyValidatorForLongArray().isValid(new long[0], null));
+        assertTrue(new NotEmptyValidatorForLongArray().isValid(new long[1], null));
+        assertFalse(new NotEmptyValidatorForFloatArray().isValid(new float[0], null));
+        assertTrue(new NotEmptyValidatorForFloatArray().isValid(new float[1], null));
+        assertFalse(new NotEmptyValidatorForDoubleArray().isValid(new double[0], null));
+        assertTrue(new NotEmptyValidatorForDoubleArray().isValid(new double[1], null));
+    }
 }

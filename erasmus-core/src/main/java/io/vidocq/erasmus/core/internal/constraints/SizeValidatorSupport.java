@@ -20,8 +20,8 @@
 package io.vidocq.erasmus.core.internal.constraints;
 
 /**
- * Shared {@code min}/{@code max} sanity check for the four {@code @Size}
- * validators (one per target type — CharSequence/Collection/Map/Array).
+ * Shared {@code min}/{@code max} sanity check for the {@code @Size} validators (one per
+ * target type — CharSequence, Collection, Map, Object[] and each primitive array type).
  */
 final class SizeValidatorSupport {
 

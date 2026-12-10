@@ -25,7 +25,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * Covers {@code Object[]} and, by covariant array assignment, every reference-type
- * array. Primitive arrays are a documented gap of this first pass — see ROADMAP M2.
+ * array. Each primitive array type has its own validator ({@code SizeValidatorForIntArray}, …).
  */
 public final class SizeValidatorForArray implements ConstraintValidator<Size, Object[]> {
 

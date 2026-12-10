@@ -25,8 +25,7 @@ import jakarta.validation.constraints.NotEmpty;
 
 /**
  * Covers {@code Object[]} and, by covariant array assignment, every reference-type
- * array. Primitive arrays ({@code int[]}, ...) are a documented gap of this first
- * built-in pass — see ROADMAP M2's "remaining built-in constraints" entry.
+ * array. Each primitive array type has its own validator ({@code NotEmptyValidatorForIntArray}, …).
  */
 public final class NotEmptyValidatorForArray implements ConstraintValidator<NotEmpty, Object[]> {
 

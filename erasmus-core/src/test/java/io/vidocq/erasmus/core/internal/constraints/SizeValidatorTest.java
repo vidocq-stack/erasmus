@@ -86,6 +86,52 @@ class SizeValidatorTest {
         assertTrue(validator.isValid(new Object[] {"a", "b"}, null));
     }
 
+    /**
+     * §8.13 lists "Array (array length is evaluated)" without distinguishing primitive arrays from
+     * reference ones, and {@code boolean[]} is not an {@code Object[]}: each primitive array type
+     * needs its own validator for resolution to find one.
+     */
+    @Test
+    void primitiveArrays() throws NoSuchFieldException {
+        Size size = annotationOf("sized2to4");
+        SizeValidatorForBooleanArray booleans = new SizeValidatorForBooleanArray();
+        SizeValidatorForByteArray bytes = new SizeValidatorForByteArray();
+        SizeValidatorForCharArray chars = new SizeValidatorForCharArray();
+        SizeValidatorForShortArray shorts = new SizeValidatorForShortArray();
+        SizeValidatorForIntArray ints = new SizeValidatorForIntArray();
+        SizeValidatorForLongArray longs = new SizeValidatorForLongArray();
+        SizeValidatorForFloatArray floats = new SizeValidatorForFloatArray();
+        SizeValidatorForDoubleArray doubles = new SizeValidatorForDoubleArray();
+        booleans.initialize(size);
+        bytes.initialize(size);
+        chars.initialize(size);
+        shorts.initialize(size);
+        ints.initialize(size);
+        longs.initialize(size);
+        floats.initialize(size);
+        doubles.initialize(size);
+
+        assertTrue(booleans.isValid(null, null));
+        assertFalse(booleans.isValid(new boolean[1], null), "below min");
+        assertTrue(booleans.isValid(new boolean[2], null), "at min");
+        assertTrue(booleans.isValid(new boolean[4], null), "at max");
+        assertFalse(booleans.isValid(new boolean[5], null), "above max");
+        assertFalse(bytes.isValid(new byte[1], null));
+        assertTrue(bytes.isValid(new byte[3], null));
+        assertFalse(chars.isValid(new char[5], null));
+        assertTrue(chars.isValid(new char[3], null));
+        assertFalse(shorts.isValid(new short[1], null));
+        assertTrue(shorts.isValid(new short[3], null));
+        assertFalse(ints.isValid(new int[5], null));
+        assertTrue(ints.isValid(new int[3], null));
+        assertFalse(longs.isValid(new long[1], null));
+        assertTrue(longs.isValid(new long[3], null));
+        assertFalse(floats.isValid(new float[5], null));
+        assertTrue(floats.isValid(new float[3], null));
+        assertFalse(doubles.isValid(new double[1], null));
+        assertTrue(doubles.isValid(new double[3], null));
+    }
+
     @Test
     void maxLessThanMin_rejectedAtInitialize() throws NoSuchFieldException {
         Size invalid = annotationOf("invalidBounds");
