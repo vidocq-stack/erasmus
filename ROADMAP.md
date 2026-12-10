@@ -172,7 +172,7 @@ its keep on a reflection-heavy engine like this one):**
 
 | Task | Notes | Status |
 |---|---|---|
-| Remaining built-in constraints | `@AssertTrue`/`@AssertFalse`; `@Positive`/`@PositiveOrZero`/`@Negative`/`@NegativeOrZero` (Number, floating-point supported — unlike Min/Max, a sign check has no precision problem); `@DecimalMin`/`@DecimalMax` (Number + CharSequence, floating-point excluded, `inclusive` attribute); `@Digits` (Number + CharSequence, floating-point excluded); `@Pattern` (CharSequence, whole-string match, `Flag[]`); `@Email` (CharSequence, pragmatic non-RFC-5322 shape check + optional additional `regexp`); `@Past`/`@PastOrPresent`/`@Future`/`@FutureOrPresent` for `Instant`/`LocalDate`/`java.util.Date` only — **`LocalDateTime`, `LocalTime`, `ZonedDateTime`, `OffsetDateTime`, `OffsetTime`, `Year`, `YearMonth`, `MonthDay`, `Calendar`, and the non-ISO chronology date types (`HijrahDate`, `JapaneseDate`, `MinguoDate`, `ThaiBuddhistDate`) are a deliberate, documented gap** — same "narrow the target-type set, document the rest" pattern as M1's `Object[]`-only array constraints. 26 new validator classes, 58 tests total (up from 35). | ✅ (narrowed scope) |
+| Remaining built-in constraints | `@AssertTrue`/`@AssertFalse`; `@Positive`/`@PositiveOrZero`/`@Negative`/`@NegativeOrZero` (Number, floating-point supported — unlike Min/Max, a sign check has no precision problem); `@DecimalMin`/`@DecimalMax` (Number + CharSequence, floating-point excluded, `inclusive` attribute); `@Digits` (Number + CharSequence, floating-point excluded); `@Pattern` (CharSequence, whole-string match, `Flag[]`); `@Email` (CharSequence, pragmatic non-RFC-5322 shape check + optional additional `regexp`); `@Past`/`@PastOrPresent`/`@Future`/`@FutureOrPresent` for `Instant`/`LocalDate`/`java.util.Date` only — **`LocalDateTime`, `LocalTime`, `ZonedDateTime`, `OffsetDateTime`, `OffsetTime`, `Year`, `YearMonth`, `MonthDay`, `Calendar`, and the non-ISO chronology date types (`HijrahDate`, `JapaneseDate`, `MinguoDate`, `ThaiBuddhistDate`) are a deliberate, documented gap** — same "narrow the target-type set, document the rest" pattern as M1's `Object[]`-only array constraints. *(Both gaps closed in M3.5, driven by the TCK: every temporal type of §8.15–§8.18, and every primitive array type for `@Size`/`@NotEmpty`.)* 26 new validator classes, 58 tests total (up from 35). | ✅ (narrowed scope) |
 | `Payload` support | `ConstraintDescriptorImpl.getPayload()` now reads the annotation's `payload()` attribute instead of returning an empty set unconditionally. | ✅ |
 | Default resource bundles + locale variants | `ValidationMessages_fr.properties` added alongside the default bundle — French translations for all 21 built-in constraint default messages. Locale resolution rides on the JDK's standard `ResourceBundle` fallback (no bespoke lookup logic): an unsupported locale (tested with Japanese) falls back to the default bundle. | ✅ |
 | Homegrown minimal EL-subset interpolator | `MinimalElExpression` — a small recursive-descent parser/evaluator for the `${...}` grammar actually used by real-world constraint messages: ternary, `\|\|`/`&&`, equality/relational, `+ - * /` `%`, unary `!`/`-`, string/number/boolean/null literals, and variable lookup against the constraint's attributes plus `validatedValue`. Deliberately **not** a general-purpose EL engine — no method calls, no bracket/dot navigation, no user-defined functions. Wired into `ErasmusMessageInterpolator` as a third pipeline step after bundle-key resolution and `{attribute}` substitution. | ✅ |
@@ -368,7 +368,12 @@ usage is annotation-driven.
 **Deliverable:** XML-declared constraints validate identically to their annotation-declared
 equivalents; merging rules respected.
 
-**TCK slice:** `xmlconfiguration*` — 146 tests, 2 passing on the first run.
+**TCK slice:** `xmlconfiguration*` — 146 tests, 2 passing on the first run. One of the passes
+since then proves nothing: `ConstraintValidatorFactorySpecifiedInValidationXmlTest#testConstraintValidatorFactorySpecifiedInValidationXml`
+asserts only inside a `catch (ValidationException e)`, so it passes as soon as `validate()` does
+not throw — which it stopped doing when M3.5 added the temporal types its `User` bean uses.
+Erasmus still ignores `validation.xml`; M10 must check that this test really exercises the
+XML-configured factory, not take its green for granted.
 
 ---
 
