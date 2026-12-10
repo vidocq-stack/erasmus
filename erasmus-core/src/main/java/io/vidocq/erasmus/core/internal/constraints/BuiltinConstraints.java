@@ -35,6 +35,7 @@ import jakarta.validation.constraints.NegativeOrZero;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Null;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
@@ -62,6 +63,7 @@ public final class BuiltinConstraints {
 
     private static final Map<Class<? extends Annotation>, List<Class<? extends ConstraintValidator<?, ?>>>> VALIDATORS =
             Map.ofEntries(
+                    Map.entry(Null.class, List.of(NullValidator.class)),
                     Map.entry(NotNull.class, List.of(NotNullValidator.class)),
                     Map.entry(NotEmpty.class, List.of(
                             NotEmptyValidatorForCharSequence.class,
