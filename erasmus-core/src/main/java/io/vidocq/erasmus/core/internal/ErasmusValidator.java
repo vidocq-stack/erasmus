@@ -228,17 +228,27 @@ final class ErasmusValidator implements Validator {
         List<Class<? extends ConstraintValidator<A, ?>>> candidates = descriptor.getConstraintValidatorClasses();
         Class<? extends ConstraintValidator<A, ?>> validatorClass = ConstraintValidatorResolver.resolve(candidates, targetType);
 
-        @SuppressWarnings("unchecked")
-        ConstraintValidator<A, Object> validator =
-                (ConstraintValidator<A, Object>) constraintValidatorFactory.getInstance(validatorClass);
-        validator.initialize(descriptor.getAnnotation());
-
         ErasmusConstraintValidatorContext context = new ErasmusConstraintValidatorContext(descriptor, clockProvider);
         boolean valid;
+        // §10: an error "when retrieving, initializing, executing ConstraintValidators" reaches the
+        // caller as a ValidationException — whether it comes from the validator itself or from a
+        // component it calls, such as the ClockProvider. One already a ValidationException passes as is.
         try {
-            valid = validator.isValid(value, context);
-        } finally {
-            constraintValidatorFactory.releaseInstance(validator);
+            @SuppressWarnings("unchecked")
+            ConstraintValidator<A, Object> validator =
+                    (ConstraintValidator<A, Object>) constraintValidatorFactory.getInstance(validatorClass);
+            try {
+                validator.initialize(descriptor.getAnnotation());
+                valid = validator.isValid(value, context);
+            } finally {
+                constraintValidatorFactory.releaseInstance(validator);
+            }
+        } catch (ValidationException e) {
+            throw e;
+        } catch (RuntimeException e) {
+            throw new ValidationException("Unexpected exception while running " + validatorClass.getName()
+                    + " for @" + descriptor.getAnnotation().annotationType().getSimpleName()
+                    + " on " + propertyPath, e);
         }
         if (valid) {
             return List.of();
