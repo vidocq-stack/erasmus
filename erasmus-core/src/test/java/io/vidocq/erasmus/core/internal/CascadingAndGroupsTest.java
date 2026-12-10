@@ -84,8 +84,8 @@ class CascadingAndGroupsTest {
 
     @Test
     void cascading_descendsIntoValidAnnotatedProperty_withDottedPath() {
-        // "" (not null) — @NotBlank treats null as trivially valid, same null-safety
-        // convention as every built-in validator except @NotNull.
+        // "" rather than null, so that the test is about cascading and nothing else: both are
+        // @NotBlank violations (null too, since E-001 was fixed).
         Set<ConstraintViolation<PersonWithCascadedAddress>> violations =
                 validator.validate(new PersonWithCascadedAddress(new Address("")));
 

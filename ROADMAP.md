@@ -154,7 +154,8 @@ bean (no cascading, no groups yet) using the first 6 built-in constraints. ✅ C
 its keep on a reflection-heavy engine like this one):**
 - **Null-safety convention**: every built-in validator except `@NotNull` must treat `null` as
   trivially valid (the spec delegates "must not be null" entirely to `@NotNull` so it composes
-  cleanly with `@Size`, `@Min`, etc. on the same property). Validator resolution for a `null`
+  cleanly with `@Size`, `@Min`, etc. on the same property). *(Later found wrong for `@NotEmpty`
+  and `@NotBlank`, whose own definitions reject `null` — `BUG.md` E-001, fixed in M3.5.)* Validator resolution for a `null`
   value must therefore use the property's *declared* type, not `value.getClass()` (which doesn't
   exist for `null`) — see `ConstraintValidatorResolver`/`ErasmusValidator`.
 - **Getter accessibility**: a `public` getter declared on a non-public class (package-private bean,

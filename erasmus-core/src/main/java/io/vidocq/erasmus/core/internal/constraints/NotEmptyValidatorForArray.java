@@ -32,6 +32,6 @@ public final class NotEmptyValidatorForArray implements ConstraintValidator<NotE
 
     @Override
     public boolean isValid(Object[] value, ConstraintValidatorContext context) {
-        return value == null || value.length > 0;
+        return value != null && value.length > 0;
     }
 }

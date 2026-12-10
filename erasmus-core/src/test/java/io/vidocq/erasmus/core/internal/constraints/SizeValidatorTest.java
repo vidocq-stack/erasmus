@@ -49,7 +49,7 @@ class SizeValidatorTest {
         SizeValidatorForCharSequence validator = new SizeValidatorForCharSequence();
         validator.initialize(annotationOf("sized2to4"));
 
-        assertTrue(validator.isValid(null, null), "null is trivially valid — only @NotNull rejects null");
+        assertTrue(validator.isValid(null, null), "null is valid — only @NotNull, @NotEmpty and @NotBlank reject null");
         assertFalse(validator.isValid("a", null), "below min");
         assertTrue(validator.isValid("ab", null), "at min");
         assertTrue(validator.isValid("abcd", null), "at max");

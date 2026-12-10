@@ -42,7 +42,7 @@ class MaxValidatorTest {
     void setUpAndBasicIntegerTypes() throws NoSuchFieldException {
         validator.initialize(MaxValidatorTest.class.getDeclaredField("ceiling").getAnnotation(Max.class));
 
-        assertTrue(validator.isValid(null, null), "null is trivially valid — only @NotNull rejects null");
+        assertTrue(validator.isValid(null, null), "null is valid — only @NotNull, @NotEmpty and @NotBlank reject null");
         assertTrue(validator.isValid(9, null));
         assertTrue(validator.isValid(10, null));
         assertFalse(validator.isValid(11L, null));

@@ -43,7 +43,7 @@ class MinValidatorTest {
     void setUpAndBasicIntegerTypes() throws NoSuchFieldException {
         validator.initialize(MinValidatorTest.class.getDeclaredField("floor").getAnnotation(Min.class));
 
-        assertTrue(validator.isValid(null, null), "null is trivially valid — only @NotNull rejects null");
+        assertTrue(validator.isValid(null, null), "null is valid — only @NotNull, @NotEmpty and @NotBlank reject null");
         assertFalse(validator.isValid(9, null));
         assertTrue(validator.isValid(10, null));
         assertTrue(validator.isValid(11L, null));

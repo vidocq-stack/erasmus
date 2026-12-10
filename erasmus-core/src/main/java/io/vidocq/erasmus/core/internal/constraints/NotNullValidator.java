@@ -24,10 +24,10 @@ import jakarta.validation.ConstraintValidatorContext;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * The one built-in validator that does NOT follow the "null is always valid"
- * convention — by design, this is the only constraint responsible for rejecting
- * {@code null}, so it can be freely combined with e.g. {@code @Size} without the
- * latter also complaining about a null value.
+ * Rejects {@code null}, and nothing else: this is the constraint responsible for "there
+ * must be a value", so it combines freely with e.g. {@code @Size}, which accepts
+ * {@code null}. Only two other built-ins reject {@code null} — {@code @NotEmpty} and
+ * {@code @NotBlank}, whose own definitions say so (§8.20, §8.21; E-001).
  */
 public final class NotNullValidator implements ConstraintValidator<NotNull, Object> {
 

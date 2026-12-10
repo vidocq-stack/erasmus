@@ -33,7 +33,9 @@ class NotEmptyValidatorTest {
     @Test
     void charSequence() {
         NotEmptyValidatorForCharSequence validator = new NotEmptyValidatorForCharSequence();
-        assertTrue(validator.isValid(null, null), "null is trivially valid — only @NotNull rejects null");
+        // Bean Validation 3.1 §8.20: "The annotated element must not be null nor empty."
+        // (E-001: null used to be valid here, as for every other built-in but @NotNull.)
+        assertFalse(validator.isValid(null, null), "@NotEmpty rejects null itself");
         assertFalse(validator.isValid("", null));
         assertTrue(validator.isValid("x", null));
         assertTrue(validator.isValid(" ", null), "@NotEmpty does not trim — that is @NotBlank's job");
@@ -42,7 +44,7 @@ class NotEmptyValidatorTest {
     @Test
     void collection() {
         NotEmptyValidatorForCollection validator = new NotEmptyValidatorForCollection();
-        assertTrue(validator.isValid(null, null));
+        assertFalse(validator.isValid(null, null), "@NotEmpty rejects null itself");
         assertFalse(validator.isValid(List.of(), null));
         assertTrue(validator.isValid(List.of("x"), null));
     }
@@ -50,7 +52,7 @@ class NotEmptyValidatorTest {
     @Test
     void map() {
         NotEmptyValidatorForMap validator = new NotEmptyValidatorForMap();
-        assertTrue(validator.isValid(null, null));
+        assertFalse(validator.isValid(null, null), "@NotEmpty rejects null itself");
         assertFalse(validator.isValid(Map.of(), null));
         assertTrue(validator.isValid(Map.of("k", "v"), null));
     }
@@ -58,7 +60,7 @@ class NotEmptyValidatorTest {
     @Test
     void array() {
         NotEmptyValidatorForArray validator = new NotEmptyValidatorForArray();
-        assertTrue(validator.isValid(null, null));
+        assertFalse(validator.isValid(null, null), "@NotEmpty rejects null itself");
         assertFalse(validator.isValid(new Object[0], null));
         assertTrue(validator.isValid(new Object[] {"x"}, null));
     }

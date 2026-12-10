@@ -29,6 +29,6 @@ public final class NotEmptyValidatorForCollection implements ConstraintValidator
 
     @Override
     public boolean isValid(Collection<?> value, ConstraintValidatorContext context) {
-        return value == null || !value.isEmpty();
+        return value != null && !value.isEmpty();
     }
 }

@@ -30,8 +30,10 @@ class NotBlankValidatorTest {
     private final NotBlankValidator validator = new NotBlankValidator();
 
     @Test
-    void nullIsTriviallyValid() {
-        assertTrue(validator.isValid(null, null));
+    void nullIsInvalid() {
+        // Bean Validation 3.1 §8.21: "The annotated element must not be null and must contain
+        // at least one non-whitespace character." (E-001: this used to return true.)
+        assertFalse(validator.isValid(null, null));
     }
 
     @Test

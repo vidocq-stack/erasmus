@@ -11,7 +11,7 @@ Entry format: `short id · date · symptom · minimal repro · cause hypothesis 
 - **Found**: while quoting the spec in `doc/making-of/04-cascading-and-groups.md` (M3). The TCK (M8) would have caught it.
 - **Fix**: `NotBlankValidator`, the four `NotEmptyValidatorFor*`, their tests, and `CLAUDE.md` rule 3 (exceptions: `@NotNull`, `@NotEmpty`, `@NotBlank`). Separate change, not part of M3.
 - **Confirmed by the official TCK** (2026-10-09, first run of `erasmus-tck`): `NotBlankConstraintTest#testNotBlankConstraint` fails on its first assertion — a fresh `NotBlankDummyEntity`, `name` null, must yield one `@NotBlank` violation; Erasmus yields none. The test is listed in `erasmus-tck/tck-known-failures.txt`; fixing E-001 must remove that line.
-- **Status**: open.
+- **Status**: fixed (M3.5): the five validators return `false` for `null`, their unit tests assert it, and `CLAUDE.md` rule 3 lists the three constraints that reject `null`. `NotBlankConstraintTest#testNotBlankConstraint` and `#testNotBlankConstraintOnStringBuilder` pass and left `tck-known-failures.txt`; `NotEmptyConstraintTest#testNotEmptyConstraint` still fails, on primitive arrays (a separate gap).
 
 ## E-002 · 2026-09-02 · Cycle detection is per `validate()` call, spec says per navigation path
 

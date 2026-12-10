@@ -88,9 +88,13 @@ constraints, no executable validation yet — see ROADMAP M3–M5 for each.
    (`io.vidocq.erasmus.core.internal.constraints`), consulted by `ConstraintDescriptorImpl`
    only when `validatedBy()` comes back empty. Custom, user-defined constraints still go
    through `validatedBy()` directly — do not special-case those through the registry.
-3. **Null-safety convention**: every built-in `ConstraintValidator` except `NotNullValidator`
-   must return `true` for a `null` value. Never "fix" a validator by adding a null check
-   that rejects — that breaks composability with `@NotNull` on the same property.
+3. **Null-safety convention**: every built-in `ConstraintValidator` returns `true` for a
+   `null` value, **except the three whose own definition rejects `null`**: `@NotNull`,
+   `@NotEmpty` (§8.20 "must not be `null` nor empty") and `@NotBlank` (§8.21 "must not be
+   `null` and must contain at least one non-whitespace character"). For any other
+   constraint, never "fix" a validator by adding a null check that rejects — that breaks
+   composability with `@NotNull` on the same property. (Until M3.5 this rule had no
+   exceptions, which was wrong for `@NotEmpty`/`@NotBlank`: `BUG.md` E-001.)
 4. **No resource file under a package path already read as another module's export.**
    `erasmus-core` requires (transitively) `jakarta.validation`, which exports package
    `jakarta.validation` — shipping so much as a `.properties` file under

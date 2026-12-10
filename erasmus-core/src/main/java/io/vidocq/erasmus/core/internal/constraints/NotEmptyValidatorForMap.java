@@ -29,6 +29,6 @@ public final class NotEmptyValidatorForMap implements ConstraintValidator<NotEmp
 
     @Override
     public boolean isValid(Map<?, ?> value, ConstraintValidatorContext context) {
-        return value == null || !value.isEmpty();
+        return value != null && !value.isEmpty();
     }
 }

@@ -222,8 +222,8 @@ final class ErasmusValidator implements Validator {
             Object value, ConstraintDescriptorImpl<A> descriptor) {
 
         // Resolution uses the declared (static) type when the value is null — the runtime
-        // class of `null` does not exist, and every built-in validator besides @NotNull
-        // must treat null as trivially valid regardless of which candidate gets picked.
+        // class of `null` does not exist. Every built-in validator but @NotNull, @NotEmpty and
+        // @NotBlank treats null as valid, whichever candidate gets picked.
         Class<?> targetType = value != null ? value.getClass() : declaredType;
         List<Class<? extends ConstraintValidator<A, ?>>> candidates = descriptor.getConstraintValidatorClasses();
         Class<? extends ConstraintValidator<A, ?>> validatorClass = ConstraintValidatorResolver.resolve(candidates, targetType);

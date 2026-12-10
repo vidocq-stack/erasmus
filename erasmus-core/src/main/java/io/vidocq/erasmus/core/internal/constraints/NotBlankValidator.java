@@ -27,6 +27,6 @@ public final class NotBlankValidator implements ConstraintValidator<NotBlank, Ch
 
     @Override
     public boolean isValid(CharSequence value, ConstraintValidatorContext context) {
-        return value == null || !value.toString().strip().isEmpty();
+        return value != null && !value.toString().strip().isEmpty();
     }
 }
