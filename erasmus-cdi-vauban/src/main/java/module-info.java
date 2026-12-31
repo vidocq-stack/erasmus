@@ -21,7 +21,7 @@
  * Placeholder module — CDI integration (Validator/ValidatorFactory beans,
  * {@code @ValidateOnExecution} interceptor, container-managed
  * {@code ConstraintValidator}s) is ROADMAP M7. Real dependencies on
- * {@code jakarta.cdi}/{@code io.vidocq.vauban.api} land with that milestone,
+ * {@code jakarta.cdi}/{@code io.vidocq.jakartaee.vauban.api} land with that milestone,
  * following the {@code src/main/module-info/} workaround pattern used by
  * {@code cervantes-cdi-vauban} once the Vauban annotation processor is wired in.
  */

@@ -135,27 +135,27 @@
             <!-- Runtime implementations (Vidocq) - versions via properties so
                  the cross-repo PR mechanism can override them. -->
             <dependency>
-                <groupId>io.vidocq.champollion</groupId>
+                <groupId>io.vidocq.jakartaee.champollion</groupId>
                 <artifactId>champollion-jsonp</artifactId>
                 <version>${champollion.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.vidocq.cassini</groupId>
+                <groupId>io.vidocq.jakartaee.cassini</groupId>
                 <artifactId>cassini-core</artifactId>
                 <version>${cassini.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.vidocq.vauban</groupId>
+                <groupId>io.vidocq.jakartaee.vauban</groupId>
                 <artifactId>vauban-api</artifactId>
                 <version>${vauban.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.vidocq.vauban</groupId>
+                <groupId>io.vidocq.jakartaee.vauban</groupId>
                 <artifactId>vauban-core</artifactId>
                 <version>${vauban.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.vidocq.vauban</groupId>
+                <groupId>io.vidocq.jakartaee.vauban</groupId>
                 <artifactId>vauban-classloader-spi</artifactId>
                 <version>${vauban.version}</version>
             </dependency>
